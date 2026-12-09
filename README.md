@@ -174,25 +174,25 @@ php artisan migrate:fresh --seed
 
 Questo comando crea tutte le tabelle e popola il database con dati demo: prodotti (katane, arti marziali, offerte), utenti di prova, ordini, recensioni, e un paio di richieste di reso già pronte da mostrare.
 
-### 5. Avvia i servizi
+### 5. Start the services
 
-Servono **due terminali separati**, entrambi aperti per tutta la durata dell'utilizzo:
+You need **two separate terminals**, both kept open for as long as you use the app:
 
-**Terminale 1 — server web:**
+**Terminal 1 — web server:**
 
 ```bash
 php artisan serve
 ```
 
-**Terminale 2 — worker delle code (necessario per l'invio email):**
+**Terminal 2 — queue worker (required to send emails):**
 
 ```bash
 php artisan queue:work
 ```
 
-> Senza il secondo comando attivo, le email (conferma ordine, conferma reso, notifica katana custom) restano "in coda" e non vengono mai inviate.
+> Without the second command running, emails (order confirmation, return confirmation, custom katana notification) stay "queued" and are never sent.
 
-Il sito è ora raggiungibile su **http://127.0.0.1:8000**.
+The site is now available at **http://127.0.0.1:8000**.
 
 ---
 
